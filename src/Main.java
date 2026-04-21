@@ -6,6 +6,9 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
+        System.out.println();
+        System.out.println("Task 1");
+        System.out.println();
         int firstFriday = 5;
 
         for (int day = 1; day <= 31; day++) {
@@ -56,13 +59,19 @@ public class Main {
         int parkingPrice = 100;
 
         while (money >= parkingPrice) {
-            money -= parkingPrice;
             days++;
+            money -= parkingPrice;
             System.out.println("Вам доступно " + days + " дней парковки.");
-        }
+            if (days % 5 == 0) {
+                System.out.println("Каждый 5й день парковка бесплатная!");
+                days++;
+                System.out.println("Вам доступно " + days + " дней парковки.");
+                continue;
+            }
 
+        }
         System.out.println("Остаток средств: " + money + " рублей");
-        if (money > 0) {
+        if (money >= 0 && money <= 99) {
             System.out.println("Недостаточно средств для оплаты следующего дня");
         }
 
@@ -80,10 +89,17 @@ public class Main {
         for (int days2 = 0; money2 >= parkingPrice2; money2 -= parkingPrice2) {
             days2++;
             System.out.println("Вам доступно " + days2 + " дней парковки.");
+            if (days2 % 5 == 0) {
+                System.out.println("Каждый 5й день парковка бесплатная!");
+                days2++;
+                System.out.println("Вам доступно " + days2 + " дней парковки.");
+                continue;
+            }
+
 
         }
         System.out.println("Остаток средств: " + money2 + " рублей");
-        if (money2 > 0) {
+        if (money2 >= 0 && money2 <= 99) {
             System.out.println("Недостаточно средств для оплаты следующего дня");
         }
 
@@ -115,22 +131,22 @@ public class Main {
         int charge = 20;
         int minute = 0;
         int overheats = 0;
-while(charge <=100&&overheats<=3){
+        while (charge <= 100 && overheats <= 3) {
 
-    minute++;
-   charge +=2;
-    if (minute % 10 == 0){
-        overheats++;
-        minute+=2;
-        continue;
 
-    }
-if(overheats==3){
-    System.out.println("Время зарядки составило " + minute + " минут.");
-    break;
+            if (minute % 10 == 0) {
+                overheats++;
+                minute += 2;
+                continue;
+            }
+            minute++;
+            charge += 2;
+            if (overheats == 3) {
+                System.out.println("Время зарядки составило " + minute + " минут.");
+                break;
 
-}
-}
+            }
+        }
 
 
     }
